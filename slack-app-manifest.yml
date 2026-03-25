@@ -1,0 +1,50 @@
+display_information:
+  name: JTA Assistant
+  description: Your Justice Technology Association member assistant — ask about benefits, events, grants, co-marketing, and more.
+  background_color: "#1a1a2e"
+  long_description: |
+    The JTA Assistant helps JTA members get the most from their membership.
+    Ask about membership tiers and benefits, get copy-paste grant credential language,
+    request co-marketing amplification, find upcoming events and working groups,
+    learn about volunteer opportunities, or get information about the Member Spotlight.
+    Powered by Claude AI with JTA platform knowledge built in.
+
+features:
+  bot_user:
+    display_name: JTA Assistant
+    always_online: true
+  slash_commands:
+    - command: /jta
+      url: https://YOUR_VERCEL_URL/slack/events
+      description: Ask the JTA Assistant anything
+      usage_hint: "[benefits | grant | amplify <description> | events | volunteer | spotlight | help | <question>]"
+      should_escape: false
+
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read
+      - channels:history
+      - channels:read
+      - chat:write
+      - chat:write.customize
+      - commands
+      - groups:history
+      - groups:read
+      - im:history
+      - im:read
+      - im:write
+      - mpim:history
+      - users:read
+
+settings:
+  event_subscriptions:
+    request_url: https://YOUR_VERCEL_URL/slack/events
+    bot_events:
+      - app_mention
+      - message.im
+  interactivity:
+    is_enabled: false
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
